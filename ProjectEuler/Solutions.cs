@@ -47,6 +47,7 @@ public static class Solutions
         {
           currentNumberIsPrime = false;
         }
+        // dont let it record 1 as prime
         if (currentNumber == 1)
         {
           currentNumberIsPrime = false;
@@ -87,5 +88,86 @@ public static class Solutions
     }
 
     Console.WriteLine($"The first odd composite number which is not constructable from a prime and double a square is: {answer}.");
+  }
+
+  public static void Solution45()
+  {
+    // start at 144 because asking for next after 143
+    int hexagonalIndex = 144;
+    long answer = 0;
+
+    bool foundSolution = false;
+
+    while(!foundSolution)
+    {
+      long currentHexagonal = CalculateHexagonal(hexagonalIndex);
+
+      bool isTriangle = CheckIfTriangle(currentHexagonal);
+
+      bool isPentagon = CheckIfPentagonal(currentHexagonal);
+
+      if (isPentagon && isTriangle)
+      {
+        answer = currentHexagonal;
+        foundSolution = true;
+      }
+      else
+      {
+        hexagonalIndex++;
+      }
+    }
+
+    Console.WriteLine($"Hexagon index: {hexagonalIndex}");
+    Console.WriteLine($"Number: {answer}");
+  }
+
+  /// <summary>
+  /// Helper function to check if input number is a traingle
+  /// </summary>
+  /// <param name="number"></param>
+  /// <returns></returns>
+  public static bool CheckIfTriangle(long number)
+  {
+    bool isTriangle = false;
+
+    double n = (Math.Sqrt(1 + 8*number) - 1)/2;
+
+    if ((n % 1) == 0)
+    {
+      isTriangle = true;
+      Console.WriteLine($"Triangle index: {n}");
+    }
+
+    return isTriangle;
+  }
+
+  /// <summary>
+  /// Helper function to check if input number is a pentagon
+  /// </summary>
+  /// <param name="number"></param>
+  /// <returns></returns>
+  public static bool CheckIfPentagonal(long number)
+  {
+    bool isPentagonal = false;
+
+    double n = (1 + Math.Sqrt(1 + 24*number))/6;
+
+    if ((n % 1) == 0)
+    {
+      isPentagonal = true;
+      Console.WriteLine($"Pentagon index: {n}");
+    }
+
+    return isPentagonal;
+  }
+
+  /// <summary>
+  /// Helper function to calculate hexagonal number
+  /// </summary>
+  /// <param name="n"></param>
+  /// <returns></returns>
+  public static long CalculateHexagonal(int n)
+  {
+    return n*(2*n - 1);
   }
 }
