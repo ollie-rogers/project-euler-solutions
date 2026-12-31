@@ -14,3 +14,4 @@ C:\Users\tracy\OneDrive\Documents\2026\2027\repos\project-euler-solutions\Projec
 C:\Users\tracy\OneDrive\Documents\2026\2027\repos\project-euler-solutions\ProjectEuler\obj\Debug\net11.0\ProjectEuler.genruntimeconfig.cache
 C:\Users\tracy\OneDrive\Documents\2026\2027\repos\project-euler-solutions\ProjectEuler\obj\Debug\net11.0\ref\ProjectEuler.dll
 C:\Users\tracy\OneDrive\Documents\2026\2027\repos\project-euler-solutions\ProjectEuler\obj\Debug\net11.0\ProjectE.36B9470E.Up2Date
+C:\Users\tracy\OneDrive\Documents\2026\2027\repos\project-euler-solutions\ProjectEuler\obj\Debug\net11.0\ProjectEuler.sourcelink.json

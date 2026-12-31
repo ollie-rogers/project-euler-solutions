@@ -1,3 +1,6 @@
-﻿Console.WriteLine("Hello, World!");
+﻿
+// SOLUTIONS
 
-Solutions.SolutionZero();
+Solutions.Solution0();
+
+Solutions.Solution46();
