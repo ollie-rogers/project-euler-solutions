@@ -2,6 +2,8 @@
 
 using System.Diagnostics.Metrics;
 using System.Globalization;
+using System.Numerics;
+using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
 
 public static class Solutions
@@ -340,5 +342,103 @@ public static class Solutions
 
       indexInChain++;
     }
+  }
+
+  /// <summary>
+  /// Power digit sum
+  /// </summary>
+  public static void Solution16()
+  {
+    int sumOfDigits = 0;
+
+    BigInteger number = BigInteger.Pow(2, 1000);
+
+    Console.WriteLine(number);
+
+    string stringifiedNumber = number.ToString();
+
+    List<int> digits = stringifiedNumber.Select(c => c - '0').ToList();
+
+    foreach (int digit in digits)
+    {
+      sumOfDigits += digit;
+    }
+
+    Console.WriteLine($"Sum of digits is: {sumOfDigits}");
+  }
+
+  /// <summary>
+  /// Counting Sundays
+  /// </summary>
+  public static void Solution19()
+  {
+    int numFirstOfMonthSundays = 0;
+
+    Dictionary<int, int> monthLengths = new()
+    {
+      { 1, 31 },
+      { 2, 28 },
+      { 3, 31 },
+      { 4, 30 },
+      { 5, 31 },
+      { 6, 30 },
+      { 7, 31 },
+      { 8, 31 },
+      { 9, 30 },
+      { 10, 31 },
+      { 11, 30 },
+      { 12, 31 },
+    };
+
+    // tracks the day of the month of each sunday
+    int sundayTracker = 6;
+
+    for (int year = 1901; year <= 2000; year++)
+    {
+      bool isLeap = IsLeapYear(year);
+
+      for (int month = 1; month <= 12; month++)
+      {
+        int monthLength = 0;
+
+        if (month == 2 && isLeap)
+        {
+          monthLength = 29;
+        }
+        else
+        {
+          monthLength = monthLengths[month];
+        }
+
+        while(sundayTracker <= monthLength) 
+        {
+          if (sundayTracker == 1)
+          {
+            numFirstOfMonthSundays++;
+          }
+
+          sundayTracker += 7;
+        }
+
+        sundayTracker -= monthLength;
+      }
+    }
+
+    Console.WriteLine($"Number of sundays on a first of the month: {numFirstOfMonthSundays}");
+  }
+
+  /// <summary>
+  /// Helper function to work out whether a year is a leap year
+  /// </summary>
+  /// <param name="year"></param>
+  /// <returns></returns>
+  public static bool IsLeapYear(int year)
+  {
+    if (year % 4 == 0 && (year % 100 != 0 || year % 400 == 0))
+    {
+      return true;
+    }
+
+    return false;
   }
 }

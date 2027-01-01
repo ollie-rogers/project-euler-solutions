@@ -1,7 +1,7 @@
 ﻿
 // SOLUTIONS
 
-Solutions.Solution0();
+// Solutions.Solution0();
 
 // Solutions.Solution46();
 
@@ -9,4 +9,8 @@ Solutions.Solution0();
 
 // Solutions.Solution99();
 
-Solutions.Solution74();
+// Solutions.Solution74();
+
+// Solutions.Solution16();
+
+Solutions.Solution19();
